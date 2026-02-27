@@ -1,0 +1,30 @@
+{
+  "advocate": {
+    "critical_files": [
+      "*.env*",
+      "**/migrations/**",
+      "**/auth/**",
+      "**/models/**"
+    ],
+    "war_room_triggers": [
+      "**/migrations/**",
+      "**/auth/**",
+      "**/payment*/**"
+    ],
+    "review_threshold_lines": 50,
+    "auto_block_on_red": true,
+    "learning_enabled": true,
+    "learning_confidence_threshold": 0.7,
+    "max_learnings": 200,
+    "review_model": "sonnet",
+    "war_room_model": "opus",
+    "quiet_mode": false,
+    "skip_patterns": [
+      "*.test.*",
+      "*.spec.*",
+      "docs/**",
+      "*.md"
+    ],
+    "custom_phases": []
+  }
+}

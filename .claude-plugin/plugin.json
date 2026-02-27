@@ -1,0 +1,52 @@
+{
+  "name": "advocate",
+  "version": "0.1.0",
+  "description": "Self-improving adversarial review system for Claude Code. 4-tier protection with persistent memory that learns your codebase.",
+  "author": "Saiko Intelligence",
+  "repository": "https://github.com/saiko-intelligence/advocate",
+  "license": "MIT",
+  "agents": [
+    ".claude/agents/advocate-reviewer.md",
+    ".claude/agents/advocate-contrarian.md",
+    ".claude/agents/advocate-premortem.md"
+  ],
+  "commands": [
+    ".claude/commands/advocate-review.md",
+    ".claude/commands/advocate-war-room.md",
+    ".claude/commands/advocate-learnings.md",
+    ".claude/commands/advocate-stats.md"
+  ],
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .claude/hooks/advocate-guard.py pre $FILE_PATH"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .claude/hooks/advocate-guard.py post $FILE_PATH"
+          }
+        ]
+      }
+    ]
+  },
+  "keywords": [
+    "code-review",
+    "adversarial",
+    "safety",
+    "testing",
+    "quality",
+    "hooks",
+    "subagents"
+  ]
+}

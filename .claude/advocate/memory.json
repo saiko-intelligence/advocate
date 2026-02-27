@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "meta": {
+    "created_at": null,
+    "last_review_at": null,
+    "total_reviews": 0,
+    "total_safe": 0,
+    "total_review": 0,
+    "total_block": 0,
+    "total_war_rooms": 0
+  },
+  "learnings": [],
+  "reviews": []
+}
